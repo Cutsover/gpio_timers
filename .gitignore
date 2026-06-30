@@ -1,0 +1,24 @@
+# ESP-IDF build output
+build/
+managed_components/
+
+# Generated local configuration
+sdkconfig
+sdkconfig.old
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs
+*.log
