@@ -13,14 +13,14 @@ void board_gpio_init(void)
     };
     ESP_ERROR_CHECK(gpio_config(&led_config));
 
-    gpio_config_t button_config = {
-        .pin_bit_mask = (1ULL << BOOT_BUTTON_GPIO),
+    gpio_config_t dht22_config = {
+        .pin_bit_mask = (1ULL << DHT22_DATA_GPIO),
         .mode = GPIO_MODE_INPUT,
         .pull_up_en = GPIO_PULLUP_ENABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type = GPIO_INTR_DISABLE,
     };
-    ESP_ERROR_CHECK(gpio_config(&button_config));
+    ESP_ERROR_CHECK(gpio_config(&dht22_config));
 
     board_leds_off();
 }
@@ -35,9 +35,4 @@ void board_leds_off(void)
 void board_led_set(gpio_num_t gpio, bool enabled)
 {
     gpio_set_level(gpio, enabled ? 1 : 0);
-}
-
-uint8_t board_boot_button_level(void)
-{
-    return (uint8_t)gpio_get_level(BOOT_BUTTON_GPIO);
 }
